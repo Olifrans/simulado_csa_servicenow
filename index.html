@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<title>Simulado CSA ServiceNow — Prova de Amanhã + 120 Questões</title>
+<title>Simulado CSA ServiceNow — Preparação + 120 Questões</title>
 <style>
   :root {
     --primary: #81B5A1;
@@ -484,6 +484,55 @@
     body.quiz-visible { padding-bottom: 88px; }
     .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
   }
+
+  /* ===== Study modes, dashboard, dark ===== */
+  .mode-bar { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+  .mode-btn { flex: 1; min-width: 104px; padding: 11px 10px; border-radius: 10px; border: 1px solid var(--card-border); background: #fff; color: var(--navy); font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+  .mode-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  #dash h3 { font-size: 1rem; margin-bottom: 8px; }
+  .dash-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.92rem; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--card-border); background: var(--bg); color: var(--navy); border-radius: 999px; padding: 4px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+  .remind { margin-top: 8px; font-size: 0.85rem; color: #8A5A00; background: #FFF6E0; border-radius: 8px; padding: 8px 10px; }
+  .dom-row { display: grid; grid-template-columns: minmax(0,1.3fr) 2fr 48px; gap: 8px; align-items: center; margin: 8px 0; font-size: 0.82rem; }
+  .dom-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dom-bar { height: 10px; background: #E3E9EC; border-radius: 999px; overflow: hidden; }
+  .dom-bar i { display: block; height: 100%; border-radius: 999px; transition: width .4s; }
+  .dom-pct { text-align: right; font-weight: 700; color: var(--navy); }
+  #examBar { position: sticky; top: 60px; z-index: 45; display: flex; justify-content: space-between; align-items: center; background: var(--navy); color: #fff; border-radius: 10px; padding: 10px 14px; margin: 8px 0; gap: 10px; }
+  #examBar .timer { font-size: 1.2rem; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; }
+  #examBar .btn { padding: 8px 14px; }
+  .option.selected { border-color: var(--navy); background: #EAF1F3; }
+  .dot.answered { background: #CFE8D6; color: #14704A; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); gap: 8px; margin: 10px 0; }
+  .res-grid div { background: var(--bg); border-radius: 10px; padding: 10px; text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+  .res-grid b { display: block; font-size: 1.4rem; color: var(--navy); }
+  body.dark { --bg: #0E1A21; --card: #14242D; --card-border: #26394A; --text: #E6EEF2; --text-muted: #9FB2BC; background: #0E1A21; }
+  body.dark .stat-card, body.dark .progress-wrapper, body.dark .panel, body.dark .question-card, body.dark .question-dots, body.dark details.cs, body.dark .option, body.dark .filter-btn, body.dark .mode-btn, body.dark .btn-secondary, body.dark .btn-danger, body.dark .chip, body.dark #viewProva .nav-controls { background: var(--card); border-color: var(--card-border); }
+  body.dark .stat-value, body.dark .tab-btn:hover, body.dark .tab-btn.active, body.dark .btn-secondary, body.dark .option-letter, body.dark details.cs summary, body.dark .dom-pct, body.dark .res-grid b, body.dark .chip, body.dark .mode-btn, body.dark .filter-btn:hover { color: #E6EEF2; }
+  body.dark .option-letter, body.dark .dot { background: #223441; }
+  body.dark .option.correct, body.dark .feedback.correct { background: #12301F; border-color: #2E9E4F; }
+  body.dark .option.incorrect, body.dark .feedback.incorrect { background: #3A1A1A; border-color: #D64545; }
+  body.dark .option.selected { background: #1D3342; border-color: var(--green); }
+  body.dark .option:hover:not(.disabled) { background: #1A2F3B; }
+  body.dark .filter-btn.active, body.dark .mode-btn.active, body.dark .dot.current { background: var(--green); color: #032D42; border-color: var(--green); }
+  body.dark .dot.answered { background: #1E4A33; color: #9BE7B1; }
+  body.dark .question-domain { background: #17382B; color: #9BE7B1; border-color: #24533F; }
+  body.dark details.cs code, body.dark .panel code { background: #1D3342; color: #9BE7B1; }
+  body.dark .remind { background: #3A2E10; color: #F0C96B; }
+  body.dark .dom-bar, body.dark .progress-bar { background: #26394A; }
+  body.dark .res-grid div { background: #0E1A21; }
+  body.dark .btn-danger { color: #FF8A8A; }
+  body.dark .tab-btn { color: #9FB2BC; }
+  body.dark .topbar .tab-btn { color: #fff; }
+  body.dark .topbar .tab-btn.active { color: #032D42; }
+  .ef { display: block; margin: 8px 0; font-size: 0.85rem; }
+  .ef span { display: block; font-weight: 600; margin-bottom: 4px; }
+  .ef input { width: 100%; padding: 10px; border: 1px solid var(--card-border); border-radius: 8px; font: inherit; font-size: 1rem; background: #fff; color: var(--text); }
+  body.dark .ef input { background: #0E1A21; color: #E6EEF2; }
+  .ex-edit { background: rgba(255,255,255,0.12) !important; color: #fff !important; border-color: rgba(255,255,255,0.3) !important; }
+  .dash-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--card-border); font-size: 0.78rem; color: var(--text-muted); }
+  .sync-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; font-size: 0.78rem; color: var(--text-muted); }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
@@ -491,7 +540,7 @@
 
 <nav class="topbar"><div class="topbar-in">
   <div class="brand"><span class="brand-dot"></span><span class="brand-name">servicenow</span><span class="brand-sub">CSA Study Hub</span></div>
-  <div class="lang-switch"><button class="tab-btn" id="langPT">PT-BR</button><button class="tab-btn" id="langEN">English</button></div>
+  <div class="lang-switch"><button class="tab-btn" id="langPT">PT-BR</button><button class="tab-btn" id="langEN">English</button><button class="tab-btn" id="themeBtn" aria-label="Theme">🌙</button></div>
 </div></nav>
 <div class="container">
   <header class="hero">
@@ -505,7 +554,7 @@
   </header>
 
   <div class="tabs">
-    <button class="tab-btn" id="tabProva" data-view="prova">🎯 Prova de amanhã</button>
+    <button class="tab-btn" id="tabProva" data-view="prova">🎯 Preparação CSA</button>
     <button class="tab-btn" id="tabGeral" data-view="geral">📚 Simulado geral (120)</button>
   </div>
 
@@ -561,15 +610,23 @@
   </div><!-- /viewGeral -->
 
   <div id="viewProva">
+    <div class="panel" id="examForm" hidden>
+      <h3 id="efTitle"></h3>
+      <label class="ef"><span id="efN"></span><input id="inName" type="text" maxlength="60" autocomplete="name"></label>
+      <label class="ef"><span id="efW"></span><input id="inWhen" type="datetime-local"></label>
+      <label class="ef"><span id="efP"></span><input id="inWhere" type="text" maxlength="120"></label>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" id="efSave"></button><button class="btn btn-secondary" id="efCancel"></button></div>
+    </div>
     <div data-lang="pt">
     <div class="exam-card">
       <h2>🎯 ServiceNow Certified System Administrator (CSA)</h2>
-      <div style="color:var(--text-muted);font-size:.9rem">Candidato: Francisco Oliveira</div>
+      <div class="ex-name" style="color:var(--text-muted);font-size:.9rem"></div>
       <div class="exam-meta">
-        <div><b>Data e hora</b>Quinta, 03/12/2026 • 09:30 (UTC-3)</div>
-        <div><b>Local</b>Green Treinamento, Av. Paulista, 326 – 16º andar, São Paulo/SP, 01310-000</div>
+        <div><b>Data e hora</b><span class="ex-when"></span></div>
+        <div><b>Local</b><span class="ex-where"></span></div>
       </div>
       <div class="countdown">…</div>
+      <button class="chip ex-edit" style="margin-top:10px"></button>
     </div>
 
     <div style="margin:4px 0 14px"><button class="btn btn-primary" data-go="bonus">⭐ Começar pelo quiz bônus</button></div>
@@ -593,7 +650,7 @@
     <div class="panel">
       <h3>✅ Checklist</h3>
       <label class="check"><input type="checkbox" data-ck="doc"> Documento oficial com foto</label>
-      <label class="check"><input type="checkbox" data-ck="chegada"> Sair cedo e chegar com folga (Paulista, 16º andar)</label>
+      <label class="check"><input type="checkbox" data-ck="chegada"> Sair cedo e chegar com folga</label>
       <label class="check"><input type="checkbox" data-ck="cheat"> Ler a revisão relâmpago abaixo</label>
       <label class="check"><input type="checkbox" data-ck="quiz"> Fazer o quiz inteiro e refazer as erradas</label>
       <label class="check"><input type="checkbox" data-ck="sono"> Dormir cedo</label>
@@ -610,6 +667,8 @@
     </div>
 
     <h3 style="margin:18px 0 6px">⚡ Revisão relâmpago</h3>
+    <div class="sync-bar"><button class="chip sync-btn"></button> <button class="chip sync-src"></button> <span class="sync-status"></span></div>
+    <div class="sync-out"></div>
     <details class="cs" open><summary>🔐 Segurança e ACLs</summary><ul>
       <li>Ordem de avaliação: <b>Tabela → Linha (registro) → Campo</b>. Se o nível de cima nega, para ali.</li>
       <li><code>tabela.*</code> = regra “curinga” para campos sem ACL própria. <code>tabela.None</code> = regra no nível da tabela sem campo específico.</li>
@@ -663,26 +722,17 @@
       <li>Update Set: <b>Complete</b> na origem → <b>Retrieve</b>, <b>Preview</b>, <b>Commit</b> no destino. Data Policy vale no servidor para qualquer origem; UI Policy só no formulário.</li>
       <li>Transform scripts: <code>onStart</code> (uma vez), <code>onBefore</code>/<code>onAfter</code> (por linha), <code>onComplete</code>. Table API: <code>/api/now/table/&lt;tabela&gt;</code>. CMDB Health: Completeness, Correctness, Compliance.</li>
     </ul></details>
-    <div class="panel">
-      <h3>🧹 O que foi descartado por redundância</h3>
-      <ul style="padding-left:20px;font-size:.88rem;line-height:1.7;color:var(--text-muted)">
-        <li><b>simulado_servicenow_csa_150_ptbr.txt</b> e <b>servicenow_csa_150_english.txt</b>: são a mesma coisa em dois idiomas, com as mesmas respostas. Das 150 questões só <b>10</b> são distintas (5 + um bloco de 5 repetido 29 vezes). Entraram 6; as outras 4 já estavam cobertas.</li>
-        <li><b>simulado_csa_77 (.txt / .md / PDF)</b>: o mesmo simulado em três formatos. As 12 primeiras já estavam no simulado geral. Entraram 35 que cobrem assuntos novos; o restante repetia o que o simulado geral já tem.</li>
-        <li><b>index-00, index-01 e index-02</b>: versões antigas do simulado geral. Quase tudo já estava no <code>index.html</code>; entraram só 4 questões inéditas.</li>
-        <li><b>csa-estudar.docx</b>: entraram 24 questões (ExamTopics, prints e perguntas em português). Ficaram de fora as repetidas e as 4 que não tinham resposta confiável.</li>
-      </ul>
-    </div>
-
     </div>
     <div data-lang="en" hidden>
     <div class="exam-card">
       <h2>🎯 ServiceNow Certified System Administrator (CSA)</h2>
-      <div style="color:var(--text-muted);font-size:.9rem">Candidate: Francisco Oliveira</div>
+      <div class="ex-name" style="color:var(--text-muted);font-size:.9rem"></div>
       <div class="exam-meta">
-        <div><b>Date and time</b>Thursday, Dec 3, 2026 • 9:30 AM (UTC-3)</div>
-        <div><b>Location</b>Green Treinamento, Av. Paulista, 326 – 16th floor, São Paulo/SP, Brazil, 01310-000</div>
+        <div><b>Date and time</b><span class="ex-when"></span></div>
+        <div><b>Location</b><span class="ex-where"></span></div>
       </div>
       <div class="countdown">…</div>
+      <button class="chip ex-edit" style="margin-top:10px"></button>
     </div>
 
     <div style="margin:4px 0 14px"><button class="btn btn-primary" data-go="bonus">⭐ Start with the bonus quiz</button></div>
@@ -723,6 +773,8 @@
     </div>
 
     <h3 style="margin:18px 0 6px">⚡ Quick review</h3>
+    <div class="sync-bar"><button class="chip sync-btn"></button> <button class="chip sync-src"></button> <span class="sync-status"></span></div>
+    <div class="sync-out"></div>
     <details class="cs" open><summary>🔐 Security and ACLs</summary><ul>
       <li>Evaluation order: <b>Table → Row (record) → Field</b>. If a higher level denies, evaluation stops.</li>
       <li><code>table.*</code> = wildcard rule for fields with no ACL of their own. <code>table.None</code> = table-level rule with no specific field.</li>
@@ -775,18 +827,13 @@
       <li>Update Set: <b>Complete</b> at the source → <b>Retrieve</b>, <b>Preview</b>, <b>Commit</b> at the target. Data Policy applies on the server to any source; UI Policy only on the form.</li>
       <li>Transform scripts: <code>onStart</code> (once), <code>onBefore</code>/<code>onAfter</code> (per row), <code>onComplete</code>. Table API: <code>/api/now/table/&lt;table&gt;</code>. CMDB Health: Completeness, Correctness, Compliance.</li>
     </ul></details>
-    <div class="panel">
-      <h3>🧹 Where the questions come from</h3>
-      <ul style="padding-left:20px;font-size:.88rem;line-height:1.7;color:var(--text-muted)">
-        <li>Duplicates across the practice banks, the 77-question guide, the 150-question files and the older index files were removed; only distinct questions are here.</li>
-        <li>“Likely extras (Claude)” are original questions written to cover common CSA topics. They are not real exam questions.</li>
-        <li>Answer options are shuffled (fixed per question), so the correct answer is not always in the same position.</li>
-      </ul>
-    </div>
-
     </div>
 
     <h3 id="qHead" style="margin:18px 0 6px"></h3>
+    <div class="panel" id="dash"></div>
+    <div class="mode-bar"><button class="mode-btn" id="mStudy"></button><button class="mode-btn" id="mExam"></button><button class="mode-btn" id="mReview"></button></div>
+    <div id="examBar" hidden><div>⏱ <span class="timer" id="timer">90:00</span> <small id="examCount"></small></div><button class="btn btn-primary" id="examFinish"></button></div>
+    <div class="panel" id="examResult" hidden></div>
     <div class="stats-bar">
       <div class="stat-card"><div class="stat-value" id="pAnswered">0</div><div class="stat-label" data-t="answered"></div></div>
       <div class="stat-card"><div class="stat-value" id="pCorrect">0</div><div class="stat-label" data-t="correct"></div></div>
@@ -835,7 +882,7 @@
   </div>
 </div>
 
-<footer>Inclui a seção “Prova de amanhã” (questões inéditas + revisão). Simulado educacional baseado em questões reais de exames CSA 2024-2026 • Progresso salvo no navegador</footer>
+<footer>Inclui a seção “Preparação CSA” (questões inéditas + revisão). Simulado educacional baseado em questões reais de exames CSA 2024-2026 • Progresso salvo no navegador</footer>
 
 <script>
 const questions = [
@@ -1216,82 +1263,166 @@ const $=id=>document.getElementById(id);
 function shuffle(arr){arr.forEach(q=>{let h=(q.id*2654435761)>>>0;const r=()=>(h=(h*1664525+1013904223)>>>0)/4294967296;const ix=q.options.map((_,i)=>i);for(let i=ix.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]];}const c=q.options[q.correct];q.options=ix.map(i=>q.options[i]);q.correct=q.options.indexOf(c);});}
 shuffle(DATA.pt);shuffle(DATA.en);
 const T={
-pt:{lang:'pt-BR',title:'Simulado CSA ServiceNow — Prova de Amanhã + 120 Questões',h1:'Simulado CSA ServiceNow',sub:'Certified System Administrator • Guia de estudo e simulado',tabP:'🎯 Prova de amanhã',tabG:'📚 Simulado geral (120)',head:'📝 Quiz da prova (<span id="pTotal"></span> questões)',answered:'Respondidas',correct:'Corretas',score:'Aproveitamento',flagged:'Revisão',prev:'← Anterior',next:'Próxima →',shuffle:'🔀 Embaralhar',reset:'🔄 Resetar',all:'📋 Todos',none:'Nenhuma questão neste filtro.',q:'Questão',of:'de',ok:'✅ Resposta Correta!',bad:'❌ Incorreta — Correta: ',unflag:'🚩 Desmarcar',flag:'🚩 Marcar',viewall:'📋 Ver todas',wrong:'📚 Apenas erradas',flagonly:'🚩 Apenas marcadas',cShuffle:'Embaralhar a ordem das questões?',cReset:'Resetar o progresso do quiz da prova?',go:'Hora da prova. Boa sorte! 🍀',left:(h,m)=>'⏳ Faltam '+h+'h '+m+'min'},
-en:{lang:'en',title:'ServiceNow CSA — Exam-Day Study Guide',h1:'ServiceNow CSA Practice',sub:'Certified System Administrator • Exam-day study guide',tabP:'🎯 Exam day',tabG:'📚 General bank (120, Portuguese only)',head:'📝 Exam quiz (<span id="pTotal"></span> questions)',answered:'Answered',correct:'Correct',score:'Score',flagged:'Flagged',prev:'← Previous',next:'Next →',shuffle:'🔀 Shuffle',reset:'🔄 Reset',all:'📋 All',none:'No questions in this filter.',q:'Question',of:'of',ok:'✅ Correct!',bad:'❌ Incorrect — Correct: ',unflag:'🚩 Unflag',flag:'🚩 Flag',viewall:'📋 View all',wrong:'📚 Wrong only',flagonly:'🚩 Flagged only',cShuffle:'Shuffle the question order?',cReset:'Reset your quiz progress?',go:'Exam time. Good luck! 🍀',left:(h,m)=>'⏳ '+h+'h '+m+'min to go'}};
-Object.assign(T.pt,{streak:'Sequência 🔥',streakMsg:n=>'🔥 '+n+' acertos seguidos!',milestone:n=>'💪 '+n+' respondidas. Continue!',done:(c,n)=>'🏁 Concluído: '+c+' de '+n+' corretas'});
-Object.assign(T.en,{streak:'Streak 🔥',streakMsg:n=>'🔥 '+n+' correct in a row!',milestone:n=>'💪 '+n+' answered. Keep going!',done:(c,n)=>'🏁 Done: '+c+' of '+n+' correct'});
+pt:{lang:'pt-BR',title:'Simulado CSA ServiceNow — Preparação + 120 Questões',h1:'Simulado CSA ServiceNow',sub:'Certified System Administrator • Guia de estudo e simulado',tabP:'🎯 Preparação CSA',tabG:'📚 Simulado geral (120)',head:'📝 Quiz da prova (<span id="pTotal"></span> questões)',answered:'Respondidas',correct:'Corretas',score:'Aproveitamento',flagged:'Revisão',streak:'Sequência 🔥',prev:'← Anterior',next:'Próxima →',shuffle:'🔀 Embaralhar',reset:'🔄 Resetar',all:'📋 Todos',none:'Nenhuma questão neste filtro.',q:'Questão',of:'de',ok:'✅ Resposta Correta!',bad:'❌ Incorreta — Correta: ',unflag:'🚩 Desmarcar',flag:'🚩 Marcar',viewall:'📋 Ver todas',wrong:'📚 Apenas erradas',flagonly:'🚩 Apenas marcadas',cShuffle:'Embaralhar a ordem das questões?',cReset:'Resetar o progresso do quiz da prova?',go:'Hora da prova. Boa sorte! 🍀',left:(h,m)=>'⏳ Faltam '+h+'h '+m+'min',streakMsg:n=>'🔥 '+n+' acertos seguidos!',milestone:n=>'💪 '+n+' respondidas. Continue!',done:(c,n)=>'🏁 Concluído: '+c+' de '+n+' corretas',
+ mStudy:'📖 Estudo',mExam:'🎓 Modo prova',mReview:'🔁 Revisão',dashT:'📊 Seu progresso',today:'Hoje',goalBtn:n=>'meta: '+n,days:'dias seguidos',remind:'Você ainda não estudou hoje. Responda algumas questões para manter a sequência!',due:n=>n+' para revisar',noDue:'Nenhuma questão pendente de revisão. Continue estudando!',rdone:'🔁 Rodada de revisão concluída!',badge:'🏅',finish:'Finalizar prova',cFinish:'Finalizar a prova agora? Questões em branco contam como erradas.',examRes:'🎓 Resultado da prova',scoreL:'Nota',timeL:'Tempo',minU:'min',refLine:'Referência de treino: 70% (a nota de corte oficial não é divulgada). Revise suas respostas abaixo.',newExam:'🔄 Nova prova',backStudy:'📖 Voltar ao estudo',cNew:'Iniciar uma nova prova? A atual será descartada.',examMsg:'🎓 Prova iniciada: 60 questões, 90 minutos.',answeredOf:(a,n)=>a+'/'+n+' respondidas',byDomain:'Por domínio',theme:'Tema',cand:'Candidato',edit:'✏️ Editar dados da prova',unset:'Toque em ✏️ para informar seu nome, a data e o local da prova.',noWhen:'—',efT:'✏️ Dados da prova',efN:'Seu nome',efW:'Data e hora da prova',efP:'Local da prova',save:'Salvar',cancel:'Cancelar',past:'✅ Prova realizada. Parabéns pela dedicação!',setDate:'📅 Defina a data da prova para ver a contagem regressiva',phName:'Ex.: Maria Silva',phWhere:'Ex.: Centro de provas, endereço',saved:'💾 Progresso salvo neste aparelho',offline:'📴 Sem internet — tudo está salvo neste aparelho',exp:'⬇️ Exportar',imp:'⬆️ Importar',impOk:'✅ Progresso importado',impBad:'❌ Arquivo inválido',sync:'🔄 Sincronizar',syncSrc:'⚙️ Fonte',syncNever:'Nunca sincronizado',syncLast:d=>'Última sincronização: '+d,syncOk:n=>'✅ '+n+' cartões sincronizados',syncOff:'📴 Sem internet. Mostrando o último conteúdo salvo.',syncFail:'⚠️ Não foi possível sincronizar agora.',syncAsk:'URL do feed (https://…). Deixe vazio para usar o padrão:'},
+en:{lang:'en',title:'ServiceNow CSA — Study Guide & Practice Exam',h1:'ServiceNow CSA Practice',sub:'Certified System Administrator • Study guide and practice exam',tabP:'🎯 CSA Prep',tabG:'📚 General bank (120, Portuguese only)',head:'📝 Exam quiz (<span id="pTotal"></span> questions)',answered:'Answered',correct:'Correct',score:'Score',flagged:'Flagged',streak:'Streak 🔥',prev:'← Previous',next:'Next →',shuffle:'🔀 Shuffle',reset:'🔄 Reset',all:'📋 All',none:'No questions in this filter.',q:'Question',of:'of',ok:'✅ Correct!',bad:'❌ Incorrect — Correct: ',unflag:'🚩 Unflag',flag:'🚩 Flag',viewall:'📋 View all',wrong:'📚 Wrong only',flagonly:'🚩 Flagged only',cShuffle:'Shuffle the question order?',cReset:'Reset your quiz progress?',go:'Exam time. Good luck! 🍀',left:(h,m)=>'⏳ '+h+'h '+m+'min to go',streakMsg:n=>'🔥 '+n+' correct in a row!',milestone:n=>'💪 '+n+' answered. Keep going!',done:(c,n)=>'🏁 Done: '+c+' of '+n+' correct',
+ mStudy:'📖 Study',mExam:'🎓 Exam mode',mReview:'🔁 Review',dashT:'📊 Your progress',today:'Today',goalBtn:n=>'goal: '+n,days:'day streak',remind:"You haven't studied today. Answer a few questions to keep your streak!",due:n=>n+' to review',noDue:'Nothing pending review. Keep studying!',rdone:'🔁 Review round complete!',badge:'🏅',finish:'Finish exam',cFinish:'Finish the exam now? Blank questions count as wrong.',examRes:'🎓 Exam result',scoreL:'Score',timeL:'Time',minU:'min',refLine:'Practice benchmark: 70% (the official pass mark is not published). Review your answers below.',newExam:'🔄 New exam',backStudy:'📖 Back to study',cNew:'Start a new exam? The current one will be discarded.',examMsg:'🎓 Exam started: 60 questions, 90 minutes.',answeredOf:(a,n)=>a+'/'+n+' answered',byDomain:'By domain',theme:'Theme',cand:'Candidate',edit:'✏️ Edit exam details',unset:'Tap ✏️ to enter your name, the exam date and the location.',noWhen:'—',efT:'✏️ Exam details',efN:'Your name',efW:'Exam date and time',efP:'Exam location',save:'Save',cancel:'Cancel',past:'✅ Exam done. Well done for all your effort!',setDate:'📅 Set the exam date to see the countdown',phName:'e.g. Jane Smith',phWhere:'e.g. Test center, address',saved:'💾 Progress saved on this device',offline:'📴 Offline — everything is saved on this device',exp:'⬇️ Export',imp:'⬆️ Import',impOk:'✅ Progress imported',impBad:'❌ Invalid file',sync:'🔄 Sync',syncSrc:'⚙️ Source',syncNever:'Never synced',syncLast:d=>'Last sync: '+d,syncOk:n=>'✅ '+n+' cards synced',syncOff:'📴 Offline. Showing the last saved content.',syncFail:'⚠️ Could not sync right now.',syncAsk:'Feed URL (https://…). Leave empty for the default:'}};
+const ds=d=>d.toLocaleDateString('sv-SE');
+const MK='snow_csa_meta_v1';
+let M={};try{M=JSON.parse(localStorage.getItem(MK)||'null')||{};}catch(e){}
+M=Object.assign({sr:{},days:{},goal:20,theme:'light',badges:{},exam:null,profile:{name:'',when:'',where:''}},M);
+const saveMeta=()=>{try{localStorage.setItem(MK,JSON.stringify(M));}catch(e){}};
 let lang='pt';try{lang=localStorage.getItem('snow_csa_lang')||'pt';}catch(e){}if(!T[lang])lang='pt';
-let PQ=DATA[lang],t=T[lang],S;
+let PQ=DATA[lang],t=T[lang],S,MAP={},R={ids:[],ans:{}},PERM={},lastQ=null;
+function perm(){const p=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]];}return p;}
 const CK='snow_csa_ck';
 const key=()=>'snow_csa_prova_v3_'+lang;
-function load(){S={i:0,ans:{},flag:new Set(),filter:'all',mode:'all',order:PQ.map((_,i)=>i),ck:{}};
+function load(){S={i:0,ans:{},flag:new Set(),filter:'all',mode:'all',view:S?S.view:'study',order:PQ.map((_,i)=>i),ck:{}};
   try{const p=JSON.parse(localStorage.getItem(key())||'null');if(p){S.ans=p.ans||{};S.flag=new Set(p.flag||[]);if(p.order&&p.order.length===PQ.length)S.order=p.order;}}catch(e){}
   try{S.ck=JSON.parse(localStorage.getItem(CK)||'{}');}catch(e){}}
 function save(){try{localStorage.setItem(key(),JSON.stringify({ans:S.ans,flag:[...S.flag],order:S.order}));localStorage.setItem(CK,JSON.stringify(S.ck));}catch(e){}}
-function list(){let l=S.order.map(i=>PQ[i]);if(S.filter!=='all')l=l.filter(q=>q.domain===S.filter);if(S.mode==='wrong')l=l.filter(q=>S.ans[q.id]&&S.ans[q.id].s!==q.correct);if(S.mode==='flag')l=l.filter(q=>S.flag.has(q.id));return l;}
-function filters(){const ds=['all',...new Set(PQ.map(q=>q.domain))];
-  $('pFilter').innerHTML=ds.map(d=>`<button class="filter-btn ${S.filter===d?'active':''}" data-d="${esc(d)}">${d==='all'?t.all:esc(d)} <small>(${d==='all'?PQ.length:PQ.filter(q=>q.domain===d).length})</small></button>`).join('');
+const EX=()=>M.exam;
+const inExam=()=>S.view==='exam'&&EX()&&!EX().done;
+const A=()=>S.view==='exam'&&EX()?EX().ans:S.view==='review'?R.ans:S.ans;
+function list(){
+  if(S.view==='exam'&&EX())return EX().ids.map(i=>MAP[i]).filter(Boolean);
+  if(S.view==='review')return R.ids.map(i=>MAP[i]).filter(Boolean);
+  let l=S.order.map(i=>PQ[i]);if(S.filter!=='all')l=l.filter(q=>q.domain===S.filter);
+  if(S.mode==='wrong')l=l.filter(q=>S.ans[q.id]&&S.ans[q.id].s!==q.correct);if(S.mode==='flag')l=l.filter(q=>S.flag.has(q.id));return l;}
+function filters(){const st=S.view==='study';$('pFilter').hidden=!st;['pWrong','pFlagOnly','pShuffle'].forEach(i=>$(i).hidden=!st);if(!st)return;
+  const dsm=['all',...new Set(PQ.map(q=>q.domain))];
+  $('pFilter').innerHTML=dsm.map(d=>`<button class="filter-btn ${S.filter===d?'active':''}" data-d="${esc(d)}">${d==='all'?t.all:esc(d)} <small>(${d==='all'?PQ.length:PQ.filter(q=>q.domain===d).length})</small></button>`).join('');
   $('pFilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.filter=b.dataset.d;S.mode='all';S.i=0;render();});}
-function dots(){const l=list();$('pDots').innerHTML=l.map((q,k)=>{let c='dot';if(k===S.i)c+=' current';const a=S.ans[q.id];if(a)c+=a.s===q.correct?' correct':' incorrect';if(S.flag.has(q.id))c+=' flagged';return `<div class="${c}" data-k="${k}">${k+1}</div>`;}).join('');
+function dots(){const l=list(),an=A(),ex=inExam();$('pDots').innerHTML=l.map((q,k)=>{let c='dot';if(k===S.i)c+=' current';const a=an[q.id];if(a)c+=ex?' answered':(a.s===q.correct?' correct':' incorrect');if(S.flag.has(q.id))c+=' flagged';return `<div class="${c}" data-k="${k}">${k+1}</div>`;}).join('');
   $('pDots').querySelectorAll('.dot').forEach(d=>d.onclick=()=>{S.i=+d.dataset.k;question();dots();});}
 function question(){const l=list();
   if(!l.length){$('pNum').textContent='';$('pDom').textContent='';$('pText').textContent=t.none;$('pOpts').innerHTML='';$('pFb').className='feedback';$('pProgText').textContent='0 '+t.of+' 0';$('pProgPct').textContent='0%';$('pProgFill').style.width='0%';return;}
   if(S.i>=l.length)S.i=l.length-1;
-  const q=l[S.i],a=S.ans[q.id];
+  const q=l[S.i],a=A()[q.id],ex=inExam(),reveal=!ex&&(a||S.view==='exam');
+  if(lastQ!==q.id||!PERM[q.id]){PERM[q.id]=perm();lastQ=q.id;}const P=PERM[q.id];
   $('pNum').innerHTML=`${t.q} ${S.i+1} ${t.of} ${l.length}<span class="src-tag">${esc(q.src)}</span>`;
   $('pDom').textContent=q.domain;$('pText').textContent=q.text;
-  $('pOpts').innerHTML=q.options.map((o,k)=>{let c='option';if(a){c+=' disabled';if(k===q.correct)c+=' correct';else if(k===a.s)c+=' incorrect';}return `<div class="${c}" data-k="${k}"><div class="option-letter">${L[k]}</div><div>${esc(o)}</div></div>`;}).join('');
-  $('pOpts').querySelectorAll('.option').forEach(o=>o.onclick=()=>{if(S.ans[q.id])return;S.ans[q.id]={s:+o.dataset.k};save();question();stats();dots();reward(q,+o.dataset.k);});
+  $('pOpts').innerHTML=P.map((bi,j)=>{let c='option';if(ex){if(a&&a.s===bi)c+=' selected';}else if(reveal){c+=' disabled';if(bi===q.correct)c+=' correct';else if(a&&bi===a.s)c+=' incorrect';}return `<div class="${c}" data-k="${bi}"><div class="option-letter">${L[j]}</div><div>${esc(q.options[bi])}</div></div>`;}).join('');
+  $('pOpts').querySelectorAll('.option').forEach(o=>o.onclick=()=>{const k=+o.dataset.k;
+    if(ex){EX().ans[q.id]={s:k};saveMeta();question();dots();examUI();return;}
+    if(A()[q.id])return;A()[q.id]={s:k};if(S.view==='study')save();record(q,k);question();stats();dots();reward(q,k);});
   const fb=$('pFb');
-  if(a){const ok=a.s===q.correct;fb.className='feedback show '+(ok?'correct':'incorrect');$('pFbT').textContent=ok?t.ok:t.bad+L[q.correct];$('pFbX').textContent=q.explanation;}else fb.className='feedback';
+  if(reveal){const ok=a&&a.s===q.correct;fb.className='feedback show '+(ok?'correct':'incorrect');$('pFbT').textContent=ok?t.ok:t.bad+L[P.indexOf(q.correct)];$('pFbX').textContent=q.explanation;}else fb.className='feedback';
   $('pFlag').textContent=S.flag.has(q.id)?t.unflag:t.flag;
   const pct=(S.i+1)/l.length*100;$('pProgFill').style.width=pct+'%';$('pProgText').textContent=`${t.q} ${S.i+1} ${t.of} ${l.length}`;$('pProgPct').textContent=Math.round(pct)+'%';
   $('pPrev').disabled=S.i===0;$('pNext').disabled=S.i>=l.length-1;}
 function stats(){const n=Object.keys(S.ans).length;let c=0;for(const q of PQ){const a=S.ans[q.id];if(a&&a.s===q.correct)c++;}
   $('pAnswered').textContent=n;$('pCorrect').textContent=c;$('pPercent').textContent=(n?Math.round(c/n*100):0)+'%';$('pFlagged').textContent=S.flag.size;}
-function render(){filters();dots();question();stats();$('pWrong').textContent=S.mode==='wrong'?t.viewall:t.wrong;$('pFlagOnly').textContent=S.mode==='flag'?t.viewall:t.flagonly;}
+function dayStreak(){let n=0,d=new Date();if(!M.days[ds(d)])d.setDate(d.getDate()-1);while(M.days[ds(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+const dueIds=()=>Object.keys(M.sr).filter(i=>MAP[i]&&M.sr[i].w>0&&M.sr[i].c<2).map(Number);
+function record(q,k){const ok=k===q.correct,r=M.sr[q.id]||{c:0,w:0};if(ok)r.c++;else{r.c=0;r.w++;}M.sr[q.id]=r;const d=ds(new Date());M.days[d]=(M.days[d]||0)+1;saveMeta();dash(true);}
+function dash(unlock){const tc=M.days[ds(new Date())]||0,g=M.goal,doms=[...new Set(PQ.map(q=>q.domain))],nd=dueIds().length;
+  const rows=doms.map((d,ix)=>{const qs=PQ.filter(q=>q.domain===d);let n=0,c=0;qs.forEach(q=>{const a=S.ans[q.id];if(a){n++;if(a.s===q.correct)c++;}});const p=n?Math.round(c/n*100):0,mas=n>=Math.min(5,qs.length)&&p>=80;
+    if(mas&&unlock&&!M.badges['d'+ix]){M.badges['d'+ix]=1;saveMeta();toast(t.badge+' '+d);confetti();}
+    return `<div class="dom-row"><span class="dom-name" title="${esc(d)}">${mas?t.badge+' ':''}${esc(d)}</span><div class="dom-bar"><i style="width:${p}%;background:${p>=80?'#2E9E4F':p>=60?'#E8A317':'#D64545'}"></i></div><span class="dom-pct">${n?p+'%':'—'}</span></div>`;}).join('');
+  $('dash').innerHTML=`<h3>${t.dashT}</h3><div class="dash-top"><div><b>${t.today}: ${tc}/${g}</b> <button class="chip" id="goalBtn">${t.goalBtn(g)}</button></div><div>🔥 ${dayStreak()} ${t.days}</div><button class="chip" id="dueBtn">🔁 ${t.due(nd)}</button></div><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,tc/g*100)}%"></div></div>${tc===0?`<div class="remind">${t.remind}</div>`:''}<h3 style="margin:12px 0 2px;font-size:.9rem">${t.byDomain}</h3>${rows}<div class="dash-foot"><span>${navigator.onLine===false?t.offline:t.saved}</span><span><button class="chip" id="expBtn">${t.exp}</button> <button class="chip" id="impBtn">${t.imp}</button><input type="file" id="impFile" accept="application/json" hidden></span></div>`;
+  $('goalBtn').onclick=()=>{const o=[10,20,30,50];M.goal=o[(o.indexOf(M.goal)+1)%o.length];saveMeta();dash();};
+  $('dueBtn').onclick=startReview;bindFoot();}
+const FK='snow_csa_feed';let F=null;try{F=JSON.parse(localStorage.getItem(FK)||'null');}catch(e){}
+const okS=(x,n)=>typeof x==='string'&&x.length<=n;
+function cleanFeed(d){if(!d||!Array.isArray(d.cards))return null;const out=[];for(const c of d.cards.slice(0,30)){const ti=c&&c.title,it=c&&c.items;if(!ti||!it)continue;const o={title:{},items:{}};for(const l of ['pt','en']){if(okS(ti[l],120))o.title[l]=ti[l];if(Array.isArray(it[l]))o.items[l]=it[l].filter(x=>okS(x,400)).slice(0,12);}out.push(o);}return {cards:out};}
+if(F)F.data=cleanFeed(F.data)||{cards:[]};
+function renderFeed(){const cards=(F&&F.data?F.data.cards:[]).filter(c=>c.title[lang]&&c.items[lang]&&c.items[lang].length);
+  document.querySelectorAll('.sync-out').forEach(box=>{box.textContent='';cards.forEach(c=>{const d=document.createElement('details');d.className='cs';const sm=document.createElement('summary');sm.textContent='🆕 '+c.title[lang];const ul=document.createElement('ul');c.items[lang].forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});d.append(sm,ul);box.appendChild(d);});});
+  const st=F&&F.at?t.syncLast(new Date(F.at).toLocaleString(t.lang,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})):t.syncNever;
+  document.querySelectorAll('.sync-status').forEach(e=>e.textContent=st);document.querySelectorAll('.sync-btn').forEach(e=>e.textContent=t.sync);document.querySelectorAll('.sync-src').forEach(e=>e.textContent=t.syncSrc);}
+async function syncFeed(manual){if(navigator.onLine===false){if(manual)toast(t.syncOff);return;}
+  try{const u=M.feedUrl||'revisao.json';const r=await fetch(u+(u.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=cleanFeed(await r.json());if(!d)throw 0;F={at:new Date().toISOString(),data:d};try{localStorage.setItem(FK,JSON.stringify(F));}catch(e){}renderFeed();if(manual)toast(t.syncOk(d.cards.length));}catch(e){if(manual)toast(t.syncFail);}}
+document.querySelectorAll('.sync-btn').forEach(b=>b.onclick=()=>syncFeed(true));
+document.querySelectorAll('.sync-src').forEach(b=>b.onclick=()=>{const v=prompt(t.syncAsk,M.feedUrl||'');if(v===null)return;const u=v.trim();if(u&&u.indexOf('https://')!==0){toast(t.syncFail);return;}M.feedUrl=u;saveMeta();syncFeed(true);});
+function bindFoot(){
+  $('expBtn').onclick=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.indexOf('snow_csa_')===0)o[k]=localStorage.getItem(k);}}catch(e){}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='csa-progress-'+ds(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();};
+  $('impBtn').onclick=()=>$('impFile').click();
+  $('impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);const ks=Object.keys(o).filter(k=>k.indexOf('snow_csa_')===0);if(!ks.length)throw 0;ks.forEach(k=>localStorage.setItem(k,String(o[k])));toast(t.impOk);setTimeout(()=>location.reload(),600);}catch(x){toast(t.impBad);}};r.readAsText(f);};}
+window.addEventListener('online',()=>dash());window.addEventListener('offline',()=>dash());
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+function startReview(){const ids=dueIds().sort((a,b)=>M.sr[a].c-M.sr[b].c||Math.random()-.5).slice(0,20);if(!ids.length){toast(t.noDue);return;}R={ids,ans:{}};S.view='review';S.i=0;render();$('qHead').scrollIntoView({behavior:'smooth'});}
+function startExam(fresh){if(EX()&&!EX().done&&!fresh){S.view='exam';S.i=0;render();return;}
+  if(fresh&&EX()&&!EX().done&&!confirm(t.cNew))return;
+  const ids=PQ.map(q=>q.id).sort(()=>Math.random()-.5).slice(0,60),now=Date.now();M.exam={ids,ans:{},start:now,end:now+90*60000,done:false};saveMeta();S.view='exam';S.i=0;render();toast(t.examMsg);$('qHead').scrollIntoView({behavior:'smooth'});}
+function finishExam(silent){const e=EX();if(!e||e.done)return;e.done=true;e.fin=Math.min(Date.now(),e.end);let c=0;
+  e.ids.forEach(id=>{const q=MAP[id],a=e.ans[id];if(q&&a){if(a.s===q.correct)c++;const r=M.sr[id]||{c:0,w:0};if(a.s===q.correct)r.c++;else{r.c=0;r.w++;}M.sr[id]=r;}});
+  const n=Object.keys(e.ans).length,d=ds(new Date());M.days[d]=(M.days[d]||0)+n;e.score=c;saveMeta();if(!silent){S.i=0;render();if(c/e.ids.length>=0.7)confetti();}}
+function examUI(){const e=EX(),run=S.view==='exam'&&e&&!e.done,fin=S.view==='exam'&&e&&e.done;
+  $('examBar').hidden=!run;$('examResult').hidden=!fin;
+  ['mStudy','mExam','mReview'].forEach(id=>$(id).classList.toggle('active',({mStudy:'study',mExam:'exam',mReview:'review'})[id]===S.view));
+  if(run)$('examCount').textContent=t.answeredOf(Object.keys(e.ans).length,e.ids.length);
+  if(fin){const n=e.ids.length,c=e.score||0,pct=Math.round(c/n*100),mins=Math.round((e.fin-e.start)/60000),by={};
+    e.ids.forEach(id=>{const q=MAP[id];if(!q)return;const b=by[q.domain]||(by[q.domain]={n:0,c:0});b.n++;const a=e.ans[id];if(a&&a.s===q.correct)b.c++;});
+    $('examResult').innerHTML=`<h3>${t.examRes}</h3><div class="res-grid"><div><b>${pct}%</b>${t.scoreL}</div><div><b>${c}/${n}</b>${t.correct}</div><div><b>${mins} ${t.minU}</b>${t.timeL}</div></div>`+Object.entries(by).map(([d,b])=>{const p=Math.round(b.c/b.n*100);return `<div class="dom-row"><span class="dom-name">${esc(d)}</span><div class="dom-bar"><i style="width:${p}%;background:${p>=80?'#2E9E4F':p>=60?'#E8A317':'#D64545'}"></i></div><span class="dom-pct">${b.c}/${b.n}</span></div>`;}).join('')+`<p style="font-size:.82rem;color:var(--text-muted);margin:10px 0">${t.refLine}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="rNew">${t.newExam}</button><button class="btn btn-secondary" id="rBack">${t.backStudy}</button></div>`;
+    $('rNew').onclick=()=>startExam(true);$('rBack').onclick=()=>setView('study');}}
+function tickExam(){const e=EX();if(!e||e.done)return;const ms=e.end-Date.now();if(ms<=0){finishExam(S.view!=='exam');return;}const s=Math.floor(ms/1000);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function setView(v){S.view=v;S.i=0;if(v==='exam')return startExam(false);if(v==='review')return startReview();render();}
+function render(){filters();dots();question();stats();dash();examUI();tickExam();$('pWrong').textContent=S.mode==='wrong'?t.viewall:t.wrong;$('pFlagOnly').textContent=S.mode==='flag'?t.viewall:t.flagonly;}
+$('mStudy').onclick=()=>setView('study');$('mExam').onclick=()=>setView('exam');$('mReview').onclick=()=>setView('review');
+$('examFinish').onclick=()=>{if(confirm(t.cFinish))finishExam();};
+const mobile=()=>typeof window!=='undefined'&&window.innerWidth<700;
+function toTop(){if(mobile())$('pCard').scrollIntoView({behavior:'smooth',block:'start'});}
 $('pPrev').onclick=()=>{if(S.i>0){S.i--;question();dots();toTop();}};
 $('pNext').onclick=()=>{if(S.i<list().length-1){S.i++;question();dots();toTop();}};
 $('pFlag').onclick=()=>{const q=list()[S.i];if(!q)return;S.flag.has(q.id)?S.flag.delete(q.id):S.flag.add(q.id);save();render();};
 $('pWrong').onclick=()=>{S.mode=S.mode==='wrong'?'all':'wrong';S.i=0;render();};
 $('pFlagOnly').onclick=()=>{S.mode=S.mode==='flag'?'all':'flag';S.i=0;render();};
 $('pShuffle').onclick=()=>{if(!confirm(t.cShuffle))return;S.order=[...S.order].sort(()=>Math.random()-.5);S.i=0;save();render();};
-$('pReset').onclick=()=>{if(!confirm(t.cReset))return;S.ans={};S.flag=new Set();S.i=0;S.mode='all';S.filter='all';save();render();};
+$('pReset').onclick=()=>{if(!confirm(t.cReset))return;S.ans={};S.flag=new Set();S.i=0;S.mode='all';S.filter='all';S.view='study';save();render();};
 document.querySelectorAll('[data-ck]').forEach(b=>{b.onchange=()=>{S.ck[b.dataset.ck]=b.checked;document.querySelectorAll('[data-ck="'+b.dataset.ck+'"]').forEach(x=>x.checked=b.checked);save();};});
-function applyLang(){t=T[lang];PQ=DATA[lang];load();streak=0;$('pStreak').textContent=0;
-  document.documentElement.lang=t.lang;document.title=t.title;document.querySelector('header h1').textContent=t.h1;document.querySelector('header .subtitle').textContent=t.sub;
-  $('tabProva').textContent=t.tabP;$('tabGeral').textContent=t.tabG;$('qHead').innerHTML=t.head;$('pTotal').textContent=PQ.length;
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
-  $('pPrev').textContent=t.prev;$('pNext').textContent=t.next;$('pShuffle').textContent=t.shuffle;$('pReset').textContent=t.reset;
-  document.querySelectorAll('[data-lang]').forEach(e=>e.hidden=e.dataset.lang!==lang);
-  $('geralNote').hidden=lang==='pt';
-  $('langPT').classList.toggle('active',lang==='pt');$('langEN').classList.toggle('active',lang==='en');
-  document.querySelectorAll('[data-ck]').forEach(b=>b.checked=!!S.ck[b.dataset.ck]);
-  render();tick();}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const d=[...new Set(PQ.map(q=>q.domain))].find(x=>x.startsWith('⭐'));if(d){S.filter=d;S.mode='all';S.i=0;render();}$('qHead').scrollIntoView({behavior:'smooth'});});
-const mobile=()=>typeof window!=='undefined'&&window.innerWidth<700;
-function toTop(){if(mobile())$('pCard').scrollIntoView({behavior:'smooth',block:'start'});}
 let streak=0,tt;
-function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2200);}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2400);}
+function confetti(){if(typeof document.createElement!=='function'||typeof window.matchMedia!=='function'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);const x=c.getContext('2d');c.width=window.innerWidth;c.height=window.innerHeight;
+  const P=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:5+Math.random()*5,col:['#62D84E','#032D42','#E8A317','#1E8E5A','#9ad7ff'][Math.floor(Math.random()*5)]}));let f=0;
+  (function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.col;x.fillRect(p.x,p.y,p.r,p.r*.6);});if(++f<140)requestAnimationFrame(step);else c.remove();})();}
 function reward(q,k){const ok=k===q.correct;streak=ok?streak+1:0;$('pStreak').textContent=streak;
   if(typeof navigator!=='undefined'&&navigator.vibrate)navigator.vibrate(ok?20:[60,40,60]);
-  const n=Object.keys(S.ans).length;let c=0;for(const x of PQ){const a=S.ans[x.id];if(a&&a.s===x.correct)c++;}
-  if(n===PQ.length)toast(t.done(c,n));else if(ok&&[3,5,10,15,20,30].includes(streak))toast(t.streakMsg(streak));else if(n%10===0)toast(t.milestone(n));
+  const an=A(),n=Object.keys(an).length;let c=0;for(const x of list()){const a=an[x.id];if(a&&a.s===x.correct)c++;}
+  if(S.view==='review'&&n===R.ids.length){toast(t.rdone);confetti();}else if(S.view==='study'&&n===PQ.length)toast(t.done(c,n));else if(ok&&[3,5,10,15,20,30].includes(streak))toast(t.streakMsg(streak));else if(n%10===0)toast(t.milestone(n));
+  const g=M.days[ds(new Date())]||0;if(g===M.goal&&ok!==undefined){toast('🎯 '+t.goalBtn(M.goal)+' ✔');confetti();}
   if(mobile())setTimeout(()=>$('pFb').scrollIntoView({block:'nearest',behavior:'smooth'}),80);}
 let sx=0,sy=0;
 $('pCard').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
 $('pCard').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<45){dx<0?$('pNext').click():$('pPrev').click();}},{passive:true});
 if(typeof IntersectionObserver!=='undefined'){new IntersectionObserver(es=>document.body.classList.toggle('quiz-visible',es[0].isIntersecting),{threshold:0.1}).observe($('pCard'));}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const d=[...new Set(PQ.map(q=>q.domain))].find(x=>x.startsWith('⭐'));S.view='study';if(d){S.filter=d;S.mode='all';S.i=0;}render();$('qHead').scrollIntoView({behavior:'smooth'});});
+function applyTheme(){document.body.classList.toggle('dark',M.theme==='dark');$('themeBtn').textContent=M.theme==='dark'?'☀️':'🌙';}
+$('themeBtn').onclick=()=>{M.theme=M.theme==='dark'?'light':'dark';saveMeta();applyTheme();};
+function applyLang(){t=T[lang];PQ=DATA[lang];MAP={};PQ.forEach(q=>MAP[q.id]=q);load();streak=0;$('pStreak').textContent=0;
+  document.documentElement.lang=t.lang;document.title=t.title;document.querySelector('header h1').textContent=t.h1;document.querySelector('header .subtitle').textContent=t.sub;
+  $('tabProva').textContent=t.tabP;$('tabGeral').textContent=t.tabG;$('qHead').innerHTML=t.head;$('pTotal').textContent=PQ.length;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  $('pPrev').textContent=t.prev;$('pNext').textContent=t.next;$('pShuffle').textContent=t.shuffle;$('pReset').textContent=t.reset;
+  $('mStudy').textContent=t.mStudy;$('mExam').textContent=t.mExam;$('mReview').textContent=t.mReview;$('examFinish').textContent=t.finish;
+  document.querySelectorAll('[data-lang]').forEach(e=>e.hidden=e.dataset.lang!==lang);$('geralNote').hidden=lang==='pt';
+  $('langPT').classList.toggle('active',lang==='pt');$('langEN').classList.toggle('active',lang==='en');
+  document.querySelectorAll('[data-ck]').forEach(b=>b.checked=!!S.ck[b.dataset.ck]);renderProfile();renderFeed();render();tick();}
 function setLang(l){lang=l;try{localStorage.setItem('snow_csa_lang',l);}catch(e){}applyLang();}
 $('langPT').onclick=()=>setLang('pt');$('langEN').onclick=()=>setLang('en');
 function view(v){const p=v==='prova';$('viewProva').hidden=!p;$('viewGeral').hidden=p;$('tabProva').classList.toggle('active',p);$('tabGeral').classList.toggle('active',!p);try{localStorage.setItem('snow_csa_view',v);}catch(e){}}
 $('tabProva').onclick=()=>view('prova');$('tabGeral').onclick=()=>view('geral');
 let v='prova';try{v=localStorage.getItem('snow_csa_view')||'prova';}catch(e){}
 document.addEventListener('keydown',e=>{if($('viewProva').hidden)return;if(e.key==='ArrowRight')$('pNext').click();else if(e.key==='ArrowLeft')$('pPrev').click();else if(['1','2','3','4'].includes(e.key)){const o=$('pOpts').querySelectorAll('.option:not(.disabled)')[+e.key-1];if(o)o.click();}});
-const TT=new Date('2026-12-03T09:30:00-03:00');
-function tick(){const d=TT-new Date();document.querySelectorAll('.countdown').forEach(el=>{if(d<=0){el.textContent=t.go;return;}el.textContent=t.left(Math.floor(d/36e5),String(Math.floor(d%36e5/6e4)).padStart(2,'0'));});}
-setInterval(tick,30000);
-applyLang();view(v==='geral'?'geral':'prova');
+function renderProfile(){const p=M.profile,w=p.when?new Date(p.when):null,ok=w&&!isNaN(w);
+  const fmt=ok?w.toLocaleString(t.lang,{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):t.noWhen;
+  const unset=!p.name&&!ok&&!p.where;
+  document.querySelectorAll('.ex-name').forEach(e=>e.textContent=p.name?t.cand+': '+p.name:(unset?t.unset:''));
+  document.querySelectorAll('.ex-when').forEach(e=>e.textContent=fmt);
+  document.querySelectorAll('.ex-where').forEach(e=>e.textContent=p.where||t.noWhen);
+  document.querySelectorAll('.ex-edit').forEach(e=>e.textContent=t.edit);
+  $('efTitle').textContent=t.efT;$('efN').textContent=t.efN;$('efW').textContent=t.efW;$('efP').textContent=t.efP;$('efSave').textContent=t.save;$('efCancel').textContent=t.cancel;$('inName').placeholder=t.phName;$('inWhere').placeholder=t.phWhere;}
+document.querySelectorAll('.ex-edit').forEach(b=>b.onclick=()=>{const p=M.profile;$('inName').value=p.name||'';$('inWhen').value=p.when||'';$('inWhere').value=p.where||'';$('examForm').hidden=false;$('examForm').scrollIntoView({behavior:'smooth',block:'center'});});
+$('efCancel').onclick=()=>{$('examForm').hidden=true;};
+$('efSave').onclick=()=>{M.profile={name:$('inName').value.trim(),when:$('inWhen').value,where:$('inWhere').value.trim()};saveMeta();$('examForm').hidden=true;renderProfile();tick();};
+function tick(){const w=M.profile.when?new Date(M.profile.when):null,d=w&&!isNaN(w)?w-new Date():null;
+  document.querySelectorAll('.countdown').forEach(el=>{if(d===null){el.textContent=t.setDate;return;}if(d<=-6*36e5){el.textContent=t.past;return;}if(d<=0){el.textContent=t.go;return;}
+    const h=Math.floor(d/36e5),m=String(Math.floor(d%36e5/6e4)).padStart(2,'0');el.textContent=h>=48?'⏳ '+Math.floor(h/24)+(t.lang==='en'?' days ':' dias ')+(h%24)+'h':t.left(h,m);});}
+setInterval(tick,30000);setInterval(tickExam,1000);
+applyTheme();applyLang();view(v==='geral'?'geral':'prova');
+if(!F||!F.at||Date.now()-new Date(F.at)>6*36e5)syncFeed(false);
 if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 

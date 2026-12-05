@@ -1,0 +1,17 @@
+{
+ "updated": "2026-12-05",
+ "cards": [
+  {"title": {"pt": "Blueprint 2026: onde focar", "en": "2026 blueprint: where to focus"},
+   "items": {
+    "pt": ["Database Management & Platform Security tem o maior peso (~30%): tabelas, herança, ACLs e roles.", "Self Service & Automation e Collaboration valem ~20% cada: catálogo, knowledge, notificações e Flows.", "Data Migration & Integration (~13%): Import Sets, Transform Maps e coalesce.", "Instance Configuration (~10%) e Platform Overview & Navigation (~7%): formulários, UI Policy, Client Script e Next Experience."],
+    "en": ["Database Management & Platform Security has the highest weight (~30%): tables, inheritance, ACLs and roles.", "Self Service & Automation and Collaboration are ~20% each: catalog, knowledge, notifications and Flows.", "Data Migration & Integration (~13%): Import Sets, Transform Maps and coalesce.", "Instance Configuration (~10%) and Platform Overview & Navigation (~7%): forms, UI Policy, Client Script and Next Experience."]}},
+  {"title": {"pt": "Pegadinhas de ACL", "en": "ACL traps"},
+   "items": {
+    "pt": ["ACL protege o dado no servidor; UI Policy e Client Script só mudam a tela.", "Ordem de avaliação: Tabela → Linha → Campo. Se um nível de cima nega, para ali.", "Editar ACL exige security_admin elevado (Elevate Roles no menu do usuário).", "table.* cobre campos sem ACL própria; table.None é a regra do nível da tabela."],
+    "en": ["An ACL protects data on the server; UI Policy and Client Script only change the screen.", "Evaluation order: Table → Row → Field. If a higher level denies, evaluation stops.", "Editing ACLs requires an elevated security_admin (Elevate Roles in the user menu).", "table.* covers fields with no ACL of their own; table.None is the table-level rule."]}},
+  {"title": {"pt": "Import Sets em 30 segundos", "en": "Import Sets in 30 seconds"},
+   "items": {
+    "pt": ["Fluxo: Data Source → Load Data → Import Set Table → Transform Map → Target Table.", "Field Maps ligam coluna de origem a campo de destino; Coalesce marca o campo-chave.", "Sem coalesce, toda linha vira insert e pode duplicar dados.", "Teste com poucas linhas em sub-produção e confira o histórico da transformação."],
+    "en": ["Flow: Data Source → Load Data → Import Set Table → Transform Map → Target Table.", "Field Maps link a source column to a target field; Coalesce marks the key field.", "Without coalesce, every row is an insert and can duplicate data.", "Test with a few rows in sub-production and check the transform history."]}}
+ ]
+}
