@@ -1,17 +1,281 @@
 {
- "updated": "2026-12-05",
  "cards": [
-  {"title": {"pt": "Blueprint 2026: onde focar", "en": "2026 blueprint: where to focus"},
+  {
+   "id": "blueprint-2026",
+   "title": {
+    "pt": "Blueprint 2026: onde focar",
+    "en": "2026 blueprint: where to focus"
+   },
    "items": {
-    "pt": ["Database Management & Platform Security tem o maior peso (~30%): tabelas, herança, ACLs e roles.", "Self Service & Automation e Collaboration valem ~20% cada: catálogo, knowledge, notificações e Flows.", "Data Migration & Integration (~13%): Import Sets, Transform Maps e coalesce.", "Instance Configuration (~10%) e Platform Overview & Navigation (~7%): formulários, UI Policy, Client Script e Next Experience."],
-    "en": ["Database Management & Platform Security has the highest weight (~30%): tables, inheritance, ACLs and roles.", "Self Service & Automation and Collaboration are ~20% each: catalog, knowledge, notifications and Flows.", "Data Migration & Integration (~13%): Import Sets, Transform Maps and coalesce.", "Instance Configuration (~10%) and Platform Overview & Navigation (~7%): forms, UI Policy, Client Script and Next Experience."]}},
-  {"title": {"pt": "Pegadinhas de ACL", "en": "ACL traps"},
+    "pt": [
+     "Database Management & Platform Security tem o maior peso (~30%): tabelas, herança, ACLs e roles.",
+     "Self Service & Automation e Collaboration valem ~20% cada: catálogo, knowledge, notificações e Flows.",
+     "Data Migration & Integration (~13%): Import Sets, Transform Maps e coalesce.",
+     "Instance Configuration (~10%) e Platform Overview & Navigation (~7%): formulários, UI Policy, Client Script e Next Experience."
+    ],
+    "en": [
+     "Database Management & Platform Security has the highest weight (~30%): tables, inheritance, ACLs and roles.",
+     "Self Service & Automation and Collaboration are ~20% each: catalog, knowledge, notifications and Flows.",
+     "Data Migration & Integration (~13%): Import Sets, Transform Maps and coalesce.",
+     "Instance Configuration (~10%) and Platform Overview & Navigation (~7%): forms, UI Policy, Client Script and Next Experience."
+    ]
+   }
+  },
+  {
+   "id": "acl-traps",
+   "topic": "Database",
+   "title": {
+    "pt": "Pegadinhas de ACL",
+    "en": "ACL traps"
+   },
    "items": {
-    "pt": ["ACL protege o dado no servidor; UI Policy e Client Script só mudam a tela.", "Ordem de avaliação: Tabela → Linha → Campo. Se um nível de cima nega, para ali.", "Editar ACL exige security_admin elevado (Elevate Roles no menu do usuário).", "table.* cobre campos sem ACL própria; table.None é a regra do nível da tabela."],
-    "en": ["An ACL protects data on the server; UI Policy and Client Script only change the screen.", "Evaluation order: Table → Row → Field. If a higher level denies, evaluation stops.", "Editing ACLs requires an elevated security_admin (Elevate Roles in the user menu).", "table.* covers fields with no ACL of their own; table.None is the table-level rule."]}},
-  {"title": {"pt": "Import Sets em 30 segundos", "en": "Import Sets in 30 seconds"},
+    "pt": [
+     "ACL protege o dado no servidor; UI Policy e Client Script só mudam a tela.",
+     "Ordem de avaliação: Tabela → Linha → Campo. Se um nível de cima nega, para ali.",
+     "Editar ACL exige security_admin elevado (Elevate Roles no menu do usuário).",
+     "table.* cobre campos sem ACL própria; table.None é a regra do nível da tabela."
+    ],
+    "en": [
+     "An ACL protects data on the server; UI Policy and Client Script only change the screen.",
+     "Evaluation order: Table → Row → Field. If a higher level denies, evaluation stops.",
+     "Editing ACLs requires an elevated security_admin (Elevate Roles in the user menu).",
+     "table.* covers fields with no ACL of their own; table.None is the table-level rule."
+    ]
+   }
+  },
+  {
+   "id": "import-sets-30s",
+   "topic": "Data Migration",
+   "title": {
+    "pt": "Import Sets em 30 segundos",
+    "en": "Import Sets in 30 seconds"
+   },
    "items": {
-    "pt": ["Fluxo: Data Source → Load Data → Import Set Table → Transform Map → Target Table.", "Field Maps ligam coluna de origem a campo de destino; Coalesce marca o campo-chave.", "Sem coalesce, toda linha vira insert e pode duplicar dados.", "Teste com poucas linhas em sub-produção e confira o histórico da transformação."],
-    "en": ["Flow: Data Source → Load Data → Import Set Table → Transform Map → Target Table.", "Field Maps link a source column to a target field; Coalesce marks the key field.", "Without coalesce, every row is an insert and can duplicate data.", "Test with a few rows in sub-production and check the transform history."]}}
+    "pt": [
+     "Fluxo: Data Source → Load Data → Import Set Table → Transform Map → Target Table.",
+     "Field Maps ligam coluna de origem a campo de destino; Coalesce marca o campo-chave.",
+     "Sem coalesce, toda linha vira insert e pode duplicar dados.",
+     "Teste com poucas linhas em sub-produção e confira o histórico da transformação."
+    ],
+    "en": [
+     "Flow: Data Source → Load Data → Import Set Table → Transform Map → Target Table.",
+     "Field Maps link a source column to a target field; Coalesce marks the key field.",
+     "Without coalesce, every row is an insert and can duplicate data.",
+     "Test with a few rows in sub-production and check the transform history."
+    ]
+   }
+  },
+  {
+   "id": "acl-official-order",
+   "topic": "Database",
+   "title": {
+    "pt": "ACL na documentação oficial: como a avaliação funciona",
+    "en": "ACLs in the official docs: how evaluation works"
+   },
+   "items": {
+    "pt": [
+     "Nas regras de registro, a plataforma olha primeiro as ACLs de tabela e depois as de campo. Se o usuário falha em todas as regras de tabela, não acessa nenhum campo dela.",
+     "Para um campo, a busca vai do mais específico ao mais geral: tabela.campo, depois a tabela pai (por exemplo task.number) e as regras curinga. A primeira regra de campo que passa encerra a avaliação do campo.",
+     "Se várias regras correspondem ao mesmo nível, basta passar em uma. Dentro de uma regra, role, condition e script precisam ser verdadeiros (lista de roles vazia conta como verdadeira).",
+     "Material de estudo costuma resumir como Tabela → Linha → Campo; a documentação descreve tabela e depois campo. Nos dois casos a tabela vem primeiro. A documentação da Australia também cita atributos de segurança entre os critérios da ACL.",
+     "Fonte: documentação oficial ServiceNow (ACL rule types, Explore access control lists, Permission evaluation)."
+    ],
+    "en": [
+     "For record ACLs, the platform checks table-level rules first and then field-level rules. If the user fails every table rule, no field of that table is accessible.",
+     "For a field, matching goes from most specific to most general: table.field, then the parent table (for example task.number) and wildcard rules. The first field rule that passes ends field evaluation.",
+     "When several rules match at the same level, passing one is enough. Inside a rule, role, condition and script must all be true (an empty role list counts as true).",
+     "Study material often summarizes it as Table → Row → Field; the docs describe table, then field. Either way, the table comes first. The Australia docs also list security attributes among the ACL criteria.",
+     "Source: official ServiceNow documentation (ACL rule types, Explore access control lists, Permission evaluation)."
+    ]
+   }
+  },
+  {
+   "id": "release-families-2026",
+   "title": {
+    "pt": "Releases em 2026: Australia e Brazil",
+    "en": "2026 releases: Australia and Brazil"
+   },
+   "items": {
+    "pt": [
+     "As famílias recentes seguem ordem alfabética: Yokohama, Zurich, Australia e Brazil (o ciclo recomeçou no A). Não é só 'nome de cidade'.",
+     "Segundo a comunidade ServiceNow, a Brazil ficou disponível (GA) em 5 de novembro de 2026, como Brazil Patch 2.",
+     "Patches mensais, identificados por um 'm' (como Australia Patch 6m), reúnem as correções da família e as versões mais recentes dos aplicativos de IA.",
+     "O foco do Brazil é IA (as linhas Now Assist passam a usar o nome ServiceNow Otto nas notas de versão). O núcleo da CSA continua sendo administração da plataforma.",
+     "Fonte: notas de versão e comunidade ServiceNow (Brazil release notes, Australia Patch 6m)."
+    ],
+    "en": [
+     "Recent families follow alphabetical order: Yokohama, Zurich, Australia and Brazil (the cycle restarted at A). It is not just 'city names'.",
+     "According to the ServiceNow community, Brazil became generally available (GA) on November 5, 2026, as Brazil Patch 2.",
+     "Monthly patches, marked with an 'm' (like Australia Patch 6m), bundle the family fixes and the latest versions of the AI applications.",
+     "Brazil focuses on AI (Now Assist product lines carry the ServiceNow Otto name in the release notes). The core of the CSA is still platform administration.",
+     "Source: ServiceNow release notes and community (Brazil release notes, Australia Patch 6m)."
+    ]
+   }
+  },
+  {
+   "id": "csa-exam-version",
+   "title": {
+    "pt": "Qual release a prova CSA cobra?",
+    "en": "Which release does the CSA exam cover?"
+   },
+   "items": {
+    "pt": [
+     "Não há data oficial de troca divulgada. Pela comunidade, a prova costuma migrar para a família nova pouco depois do GA, e em 2026 a tendência foi a Australia.",
+     "Um instrutor da comunidade estima uma variação de 5 a 7% entre versões. Por isso vale cobrir as notas de versão além do blueprint.",
+     "Em caso de dúvida, confirme a versão no Now Learning ou com o suporte do exame antes de agendar.",
+     "Fonte: discussões da comunidade ServiceNow (Training and Certifications). São relatos de usuários, não anúncio oficial."
+    ],
+    "en": [
+     "No official cutover date has been published. According to the community, the exam usually moves to the new family shortly after GA, and in 2026 the trend was Australia.",
+     "A community trainer estimates a 5 to 7% variation between versions, so it pays to cover the release notes besides the blueprint.",
+     "If in doubt, confirm the version on Now Learning or with exam support before scheduling.",
+     "Source: ServiceNow community discussions (Training and Certifications). These are user reports, not an official announcement."
+    ]
+   }
+  },
+  {
+   "id": "australia-core-changes",
+   "topic": "Instance",
+   "title": {
+    "pt": "Novidades do núcleo da plataforma (Zurich → Australia)",
+    "en": "Core platform changes (Zurich → Australia)"
+   },
+   "items": {
+    "pt": [
+     "Proteção reforçada para campos somente leitura: dá para configurar se eles podem ser atualizados por Client Scripts e por operações de servidor.",
+     "Guarded script: mais proteção para scripts executados em sandbox, para reforçar a segurança da instância.",
+     "Consultas hierárquicas no condition builder.",
+     "Fonte: notas de versão ServiceNow AI Platform core feature (Australia)."
+    ],
+    "en": [
+     "Stronger protection for read-only fields: you can configure whether they can be updated by Client Scripts and by server-side operations.",
+     "Guarded script: extra protection for scripts that run in a sandbox, to strengthen instance security.",
+     "Hierarchical queries in the condition builder.",
+     "Source: ServiceNow AI Platform core feature release notes (Australia)."
+    ]
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": 1001,
+   "domain": {
+    "pt": "Data Migration & CMDB",
+    "en": "Data Migration & CMDB"
+   },
+   "correct": 0,
+   "text": {
+    "pt": "No Transform Map, a opção 'Run business rules' controla o quê?",
+    "en": "In a Transform Map, what does the 'Run business rules' option control?"
+   },
+   "options": {
+    "pt": [
+     "Se as Business Rules da tabela de destino rodam durante a transformação",
+     "Se o Import Set é apagado ao final",
+     "Se o arquivo de origem é criptografado",
+     "Se as ACLs são ignoradas"
+    ],
+    "en": [
+     "Whether the target table's business rules run during the transform",
+     "Whether the Import Set is deleted at the end",
+     "Whether the source file is encrypted",
+     "Whether ACLs are ignored"
+    ]
+   },
+   "explanation": {
+    "pt": "Com a opção marcada, as Business Rules da tabela de destino são executadas ao gravar os registros transformados.",
+    "en": "When checked, the target table's business rules run as the transformed records are written."
+   }
+  },
+  {
+   "id": 1002,
+   "domain": {
+    "pt": "Self Service & Automation",
+    "en": "Self Service & Automation"
+   },
+   "correct": 0,
+   "text": {
+    "pt": "Qual recurso aplica regras de campo (obrigatório, oculto, somente leitura) ao formulário de um Catalog Item sem escrever código?",
+    "en": "Which feature applies field rules (mandatory, hidden, read-only) to a Catalog Item form without writing code?"
+   },
+   "options": {
+    "pt": [
+     "Catalog UI Policy",
+     "Data Policy",
+     "Business Rule",
+     "Record Producer"
+    ],
+    "en": [
+     "Catalog UI Policy",
+     "Data Policy",
+     "Business Rule",
+     "Record Producer"
+    ]
+   },
+   "explanation": {
+    "pt": "Catalog UI Policy é o equivalente da UI Policy para formulários de itens de catálogo.",
+    "en": "A Catalog UI Policy is the UI Policy equivalent for catalog item forms."
+   }
+  },
+  {
+   "id": 1003,
+   "domain": {
+    "pt": "Database & Security",
+    "en": "Database & Security"
+   },
+   "correct": 0,
+   "text": {
+    "pt": "Um usuário falha em todas as regras de ACL de tabela de uma tabela. O que acontece com os campos dela?",
+    "en": "A user fails every table-level ACL rule of a table. What happens to its fields?"
+   },
+   "options": {
+    "pt": [
+     "Nenhum campo da tabela fica acessível",
+     "Só os campos com ACL própria ficam acessíveis",
+     "Os campos ficam acessíveis em modo leitura",
+     "As ACLs de campo substituem as de tabela"
+    ],
+    "en": [
+     "No field of the table is accessible",
+     "Only fields with their own ACL are accessible",
+     "Fields become read-only accessible",
+     "Field ACLs override table ACLs"
+    ]
+   },
+   "explanation": {
+    "pt": "As regras de tabela são avaliadas antes das de campo. Se o usuário falha em todas as de tabela, a avaliação de campos nem acontece.",
+    "en": "Table rules are evaluated before field rules. If the user fails every table rule, field evaluation never happens."
+   }
+  },
+  {
+   "id": 1004,
+   "domain": {
+    "pt": "Database & Security",
+    "en": "Database & Security"
+   },
+   "correct": 0,
+   "text": {
+    "pt": "Várias regras de ACL correspondem ao mesmo recurso e operação, no mesmo nível. Quantas o usuário precisa passar?",
+    "en": "Several ACL rules match the same resource and operation at the same level. How many must the user pass?"
+   },
+   "options": {
+    "pt": [
+     "Basta passar em uma delas",
+     "Todas elas",
+     "Pelo menos metade",
+     "Nenhuma, o sistema usa a mais restritiva"
+    ],
+    "en": [
+     "Passing one of them is enough",
+     "All of them",
+     "At least half",
+     "None, the system uses the most restrictive"
+    ]
+   },
+   "explanation": {
+    "pt": "No mesmo nível, uma regra que passa já concede acesso. Dentro de cada regra, role, condition e script precisam ser verdadeiros.",
+    "en": "At the same level, one passing rule grants access. Inside each rule, role, condition and script must all be true."
+   }
+  }
  ]
 }
