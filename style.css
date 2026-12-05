@@ -1774,106 +1774,61 @@
     }
 
 
-    /* ===== HERO COM QR CODE ===== */
-    header.hero .hero-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
 
-    header.hero .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0;
-      min-width: 0;
-    }
 
-    header.hero .hero-text {
-      min-width: 0;
-    }
 
-    header.hero .hero-qr {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      gap: 5px;
-      text-decoration: none;
-      position: relative;
-      z-index: 3;
-    }
 
-    header.hero .hero-qr img {
-      width: 104px;
-      height: 104px;
-      object-fit: contain;
-      background: #fff;
-      padding: 5px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      transition: transform 0.25s ease;
-    }
 
-    header.hero .hero-qr:hover img {
-      transform: scale(1.06);
-    }
 
-    header.hero .hero-qr span {
-      color: #B7C9D1;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-align: center;
-      white-space: nowrap;
-    }
+    
 
-    /* Responsividade para celulares */
-    @media (max-width: 600px) {
+header.hero .hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
 
-      header.hero .hero-content {
-        gap: 14px;
-        align-items: center;
-      }
+header.hero .hero-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 5px;
+  text-decoration: none;
+  position: relative;
+  z-index: 3;
+}
 
-      header.hero .logo {
-        gap: 9px;
-      }
+header.hero .hero-qr img {
+  display: block;
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  background: #fff;
+  padding: 4px;
+  border-radius: 8px;
+}
 
-      header.hero .logo-icon {
-        width: 44px;
-        height: 44px;
-        font-size: 22px;
-        flex-shrink: 0;
-      }
+header.hero .hero-qr span {
+  color: #B7C9D1;
+  font-size: 11px;
+  font-weight: 600;
+}
 
-      header.hero .hero-qr img {
-        width: 82px;
-        height: 82px;
-      }
+@media (max-width: 600px) {
+  header.hero .hero-content {
+    gap: 10px;
+  }
 
-      header.hero .hero-qr span {
-        font-size: 0.65rem;
-      }
+  header.hero .hero-qr img {
+    width: 75px;
+    height: 75px;
+  }
 
-      header.hero .subtitle {
-        font-size: 0.78rem;
-        line-height: 1.4;
-      }
-    }
-
-    @media (max-width: 380px) {
-
-      header.hero .hero-content {
-        flex-wrap: wrap;
-      }
-
-      header.hero .hero-qr {
-        margin-left: auto;
-      }
-    }
-
+  header.hero .subtitle {
+    font-size: 0.75rem;
+  }
+}
